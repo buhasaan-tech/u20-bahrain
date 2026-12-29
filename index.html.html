@@ -105,15 +105,17 @@
         }
     </style>
 </head>
-<body class="text-slate-900 min-h-screen flex flex-col">
+<body class="text-slate-900 flex flex-col">
 
-    <!-- Login Screen Overlay -->
-    <div id="loginScreen" class="fixed inset-0 z-[100] bg-gradient-to-br from-slate-950 via-slate-900 to-red-950 flex items-center justify-center p-4">
-        <div class="bg-white/95 backdrop-blur-md rounded-3xl max-w-sm w-full p-7 shadow-2xl border border-white/20 space-y-5">
+    <!-- ================= LOGIN SCREEN ================= -->
+    <div id="loginScreen" class="fixed inset-0 z-50 bg-slate-950 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-7 shadow-2xl border border-slate-200 space-y-5">
             <div class="text-center space-y-2">
-                <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-red-500 to-red-700 text-white font-black text-2xl flex items-center justify-center shadow-lg">BH</div>
-                <h2 class="text-lg font-black text-slate-900">U20 BAHRAIN -2009/2010</h2>
-                <p class="text-[11px] font-medium text-slate-500">Sign in to access the Team Manager</p>
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-red-500 to-red-700 flex items-center justify-center text-white font-black text-2xl shadow-lg">
+                    BH
+                </div>
+                <h1 class="text-lg font-black text-slate-900 tracking-wide">U20 BAHRAIN - 2009/2010</h1>
+                <p class="text-xs font-medium text-slate-500">Sign in to access Team Manager</p>
             </div>
             <form onsubmit="handleLogin(event)" class="space-y-3">
                 <div>
@@ -1864,7 +1866,7 @@
                     const boxSize = 256;
                     const nw = img.naturalWidth || 256;
                     const nh = img.naturalHeight || 256;
-                    const fitRatio = Math.max(boxSize / nw, boxSize / nh);
+                    const fitRatio = Math.min(boxSize / nw, boxSize / nh);
                     cropBaseW = Math.round(nw * fitRatio);
                     cropBaseH = Math.round(nh * fitRatio);
                     img.style.width = cropBaseW + 'px';
